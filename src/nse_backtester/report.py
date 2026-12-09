@@ -14,6 +14,7 @@ from .metrics import drawdown  # noqa: E402
 
 PCT = {"CAGR", "Gross CAGR", "Volatility", "Max drawdown", "Cost drag / yr", "Avg invested", "test_return"}
 TIMES = {"Turnover / yr"}
+INTS = {"days", "missing_after_listing", "non_positive", "big_jumps"}
 
 
 def _fmt(col: str, v) -> str:
@@ -21,7 +22,9 @@ def _fmt(col: str, v) -> str:
         return v
     if v is None or v != v:
         return "n/a"
-    if col in PCT:
+    if col in INTS:
+        return str(int(v))
+    if col in PCT or col == "move":
         return f"{v:.1%}"
     if col in TIMES:
         return f"{v:.1f}x"

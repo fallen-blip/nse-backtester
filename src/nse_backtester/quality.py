@@ -32,6 +32,16 @@ def check_prices(prices: pd.DataFrame, jump_threshold: float = 0.35) -> pd.DataF
     return pd.DataFrame(rows).set_index("ticker")
 
 
+def big_moves(prices: pd.DataFrame, jump_threshold: float = 0.35) -> pd.DataFrame:
+    """Every one-day move above the threshold, with its date, so each can be checked by hand."""
+    rets = prices.pct_change(fill_method=None)
+    stacked = rets.stack()
+    out = stacked[stacked.abs() > jump_threshold].rename("move").reset_index()
+    out.columns = ["date", "ticker", "move"]
+    out["date"] = out["date"].dt.date
+    return out.sort_values(["ticker", "date"]).reset_index(drop=True)
+
+
 def clean_prices(prices: pd.DataFrame, max_fill_days: int = 5) -> pd.DataFrame:
     """Drop non-positive prices and carry the last price over short gaps (at most ``max_fill_days``).
 
