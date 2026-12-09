@@ -96,57 +96,71 @@ Parameters are re-chosen each year on the previous 3 years, then tested on the n
 ## Data checks
 
 - Stocks that listed after the start date (held only once they have prices): COALINDIA.NS (2010-11-04), ETERNAL.NS (2021-07-23), HDFCLIFE.NS (2017-11-17), INDIGO.NS (2015-11-10), JIOFIN.NS (2023-08-21), MAXHEALTH.NS (2020-08-21), SBILIFE.NS (2017-10-03)
-- Stocks with gaps, non-positive prices or one-day moves over 35%: ADANIENT.NS, ADANIPORTS.NS, APOLLOHOSP.NS, ASIANPAINT.NS, AXISBANK.NS, BAJAJ-AUTO.NS, BAJAJFINSV.NS, BAJFINANCE.NS, BEL.NS, BHARTIARTL.NS, CIPLA.NS, DRREDDY.NS, EICHERMOT.NS, GRASIM.NS, HDFCBANK.NS, HINDALCO.NS, HINDUNILVR.NS, ICICIBANK.NS, INDIGO.NS, INFY.NS, ITC.NS, JSWSTEEL.NS, KOTAKBANK.NS, LT.NS, M&M.NS, MARUTI.NS, NESTLEIND.NS, NTPC.NS, ONGC.NS, POWERGRID.NS, RELIANCE.NS, SBIN.NS, SHRIRAMFIN.NS, SUNPHARMA.NS, TATACONSUM.NS, TATASTEEL.NS, TCS.NS, TECHM.NS, TITAN.NS, TMPV.NS, TRENT.NS, ULTRACEMCO.NS, WIPRO.NS
+- Stocks missing more than 5 days after listing: none
+- One-day moves over 35%, to check against corporate actions (splits, demergers) or real news:
+
+| Ticker | date | move |
+|---|---:|---:|
+| ADANIENT.NS | 2015-06-03 | -38.7% |
+| BAJAJ-AUTO.NS | 2008-05-26 | -42.4% |
+| BAJAJFINSV.NS | 2008-03-14 | -63.8% |
+| BAJAJFINSV.NS | 2008-05-26 | -92.6% |
+| NESTLEIND.NS | 2010-01-08 | -76.3% |
+| TMPV.NS | 2025-10-14 | -40.2% |
+
+<details><summary>Coverage by stock</summary>
 
 | Ticker | first_date | days | missing_after_listing | non_positive | big_jumps |
 |---|---:|---:|---:|---:|---:|
-| ADANIENT.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 1.00 |
-| ADANIPORTS.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| APOLLOHOSP.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| ASIANPAINT.NS | 2008-01-01 | 4668.00 | 2.00 | 0.00 | 0.00 |
-| AXISBANK.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| BAJAJ-AUTO.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 1.00 |
-| BAJAJFINSV.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 2.00 |
-| BAJFINANCE.NS | 2008-01-01 | 4668.00 | 2.00 | 0.00 | 0.00 |
-| BEL.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| BHARTIARTL.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| CIPLA.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| COALINDIA.NS | 2010-11-04 | 3969.00 | 0.00 | 0.00 | 0.00 |
-| DRREDDY.NS | 2008-01-01 | 4668.00 | 2.00 | 0.00 | 0.00 |
-| EICHERMOT.NS | 2008-01-01 | 4668.00 | 2.00 | 0.00 | 0.00 |
-| ETERNAL.NS | 2021-07-23 | 1330.00 | 0.00 | 0.00 | 0.00 |
-| GRASIM.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| HCLTECH.NS | 2008-01-01 | 4670.00 | 0.00 | 0.00 | 0.00 |
-| HDFCBANK.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| HDFCLIFE.NS | 2017-11-17 | 2237.00 | 0.00 | 0.00 | 0.00 |
-| HINDALCO.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| HINDUNILVR.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| ICICIBANK.NS | 2008-01-01 | 4668.00 | 2.00 | 0.00 | 0.00 |
-| INDIGO.NS | 2015-11-10 | 2734.00 | 1.00 | 0.00 | 0.00 |
-| INFY.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| ITC.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| JIOFIN.NS | 2023-08-21 | 815.00 | 0.00 | 0.00 | 0.00 |
-| JSWSTEEL.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| KOTAKBANK.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| LT.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| M&M.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| MARUTI.NS | 2008-01-01 | 4668.00 | 2.00 | 0.00 | 0.00 |
-| MAXHEALTH.NS | 2020-08-21 | 1559.00 | 0.00 | 0.00 | 0.00 |
-| NESTLEIND.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 1.00 |
-| NTPC.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| ONGC.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| POWERGRID.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| RELIANCE.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| SBILIFE.NS | 2017-10-03 | 2269.00 | 0.00 | 0.00 | 0.00 |
-| SBIN.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| SHRIRAMFIN.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| SUNPHARMA.NS | 2008-01-01 | 4668.00 | 2.00 | 0.00 | 0.00 |
-| TATACONSUM.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| TATASTEEL.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| TCS.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| TECHM.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| TITAN.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
-| TMPV.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 1.00 |
-| TRENT.NS | 2008-01-01 | 4668.00 | 2.00 | 0.00 | 0.00 |
-| ULTRACEMCO.NS | 2008-01-01 | 4668.00 | 2.00 | 0.00 | 0.00 |
-| WIPRO.NS | 2008-01-01 | 4669.00 | 1.00 | 0.00 | 0.00 |
+| ADANIENT.NS | 2008-01-01 | 4669 | 1 | 0 | 1 |
+| ADANIPORTS.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| APOLLOHOSP.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| ASIANPAINT.NS | 2008-01-01 | 4668 | 2 | 0 | 0 |
+| AXISBANK.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| BAJAJ-AUTO.NS | 2008-01-01 | 4669 | 1 | 0 | 1 |
+| BAJAJFINSV.NS | 2008-01-01 | 4669 | 1 | 0 | 2 |
+| BAJFINANCE.NS | 2008-01-01 | 4668 | 2 | 0 | 0 |
+| BEL.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| BHARTIARTL.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| CIPLA.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| COALINDIA.NS | 2010-11-04 | 3969 | 0 | 0 | 0 |
+| DRREDDY.NS | 2008-01-01 | 4668 | 2 | 0 | 0 |
+| EICHERMOT.NS | 2008-01-01 | 4668 | 2 | 0 | 0 |
+| ETERNAL.NS | 2021-07-23 | 1330 | 0 | 0 | 0 |
+| GRASIM.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| HCLTECH.NS | 2008-01-01 | 4670 | 0 | 0 | 0 |
+| HDFCBANK.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| HDFCLIFE.NS | 2017-11-17 | 2237 | 0 | 0 | 0 |
+| HINDALCO.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| HINDUNILVR.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| ICICIBANK.NS | 2008-01-01 | 4668 | 2 | 0 | 0 |
+| INDIGO.NS | 2015-11-10 | 2734 | 1 | 0 | 0 |
+| INFY.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| ITC.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| JIOFIN.NS | 2023-08-21 | 815 | 0 | 0 | 0 |
+| JSWSTEEL.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| KOTAKBANK.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| LT.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| M&M.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| MARUTI.NS | 2008-01-01 | 4668 | 2 | 0 | 0 |
+| MAXHEALTH.NS | 2020-08-21 | 1559 | 0 | 0 | 0 |
+| NESTLEIND.NS | 2008-01-01 | 4669 | 1 | 0 | 1 |
+| NTPC.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| ONGC.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| POWERGRID.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| RELIANCE.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| SBILIFE.NS | 2017-10-03 | 2269 | 0 | 0 | 0 |
+| SBIN.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| SHRIRAMFIN.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| SUNPHARMA.NS | 2008-01-01 | 4668 | 2 | 0 | 0 |
+| TATACONSUM.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| TATASTEEL.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| TCS.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| TECHM.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| TITAN.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+| TMPV.NS | 2008-01-01 | 4669 | 1 | 0 | 1 |
+| TRENT.NS | 2008-01-01 | 4668 | 2 | 0 | 0 |
+| ULTRACEMCO.NS | 2008-01-01 | 4668 | 2 | 0 | 0 |
+| WIPRO.NS | 2008-01-01 | 4669 | 1 | 0 | 0 |
+
+</details>
