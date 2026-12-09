@@ -9,10 +9,10 @@ Data: Yahoo Finance via yfinance, adjusted closes, 50 stocks, evaluated 2010-01-
 | Strategy | CAGR | Gross CAGR | Volatility | Sharpe | Sortino | Max drawdown | Calmar | Turnover / yr | Cost drag / yr | Avg invested | Beta |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Nifty 50 index (buy and hold) | 10.2% | n/a | 16.4% | 0.32 | 0.44 | -38.4% | 0.26 | n/a | n/a | n/a | n/a |
-| Equal weight, monthly | 19.9% | 20.1% | 16.0% | 0.85 | 1.18 | -37.5% | 0.53 | 0.4x | 0.1% | 100.0% | 0.93 |
-| MA crossover 50/200 | 11.3% | 11.8% | 10.8% | 0.51 | 0.69 | -28.3% | 0.40 | 1.2x | 0.4% | 67.1% | 0.56 |
-| Momentum 12-1, top 10 | 23.2% | 24.5% | 19.4% | 0.87 | 1.21 | -42.9% | 0.54 | 3.2x | 1.1% | 100.0% | 0.94 |
-| Mean reversion 1-week, bottom 10 | 12.6% | 29.6% | 20.3% | 0.40 | 0.55 | -50.2% | 0.25 | 41.4x | 14.1% | 100.0% | 1.02 |
+| Equal weight, monthly | 20.2% | 20.3% | 16.0% | 0.86 | 1.20 | -37.5% | 0.54 | 0.4x | 0.1% | 100.0% | 0.93 |
+| MA crossover 50/200 | 11.4% | 11.9% | 10.8% | 0.52 | 0.70 | -28.3% | 0.40 | 1.2x | 0.4% | 67.2% | 0.56 |
+| Momentum 12-1, top 10 | 23.2% | 24.6% | 19.4% | 0.88 | 1.21 | -42.9% | 0.54 | 3.2x | 1.1% | 100.0% | 0.94 |
+| Mean reversion 1-week, bottom 10 | 13.6% | 30.8% | 20.2% | 0.44 | 0.62 | -50.2% | 0.27 | 41.4x | 14.1% | 100.0% | 1.02 |
 
 ## Walk-forward, out of sample (2013 onwards)
 
@@ -21,10 +21,10 @@ Parameters are re-chosen each year on the previous 3 years, then tested on the n
 | Strategy | CAGR | Volatility | Sharpe | Avg train Sharpe | Max drawdown | Turnover / yr | Cost drag / yr | Avg invested |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Nifty 50 index (buy and hold) | 11.5% | 16.1% | 0.39 | n/a | -38.4% | n/a | n/a | n/a |
-| Equal weight, monthly | 20.6% | 16.1% | 0.88 | n/a | -37.5% | n/a | n/a | n/a |
-| MA crossover 50/200 | 10.2% | 10.6% | 0.42 | 0.67 | -28.3% | 1.7x | 0.6% | 64.7% |
-| Momentum 12-1, top 10 | 19.5% | 20.4% | 0.69 | 1.14 | -42.9% | 3.5x | 1.2% | 100.0% |
-| Mean reversion 1-week, bottom 10 | 17.7% | 22.8% | 0.58 | 0.91 | -46.7% | 33.2x | 11.3% | 99.3% |
+| Equal weight, monthly | 20.7% | 16.1% | 0.89 | n/a | -37.5% | n/a | n/a | n/a |
+| MA crossover 50/200 | 10.2% | 10.6% | 0.42 | 0.68 | -28.3% | 1.7x | 0.6% | 64.8% |
+| Momentum 12-1, top 10 | 19.4% | 20.4% | 0.69 | 1.14 | -42.9% | 3.5x | 1.2% | 100.0% |
+| Mean reversion 1-week, bottom 10 | 17.3% | 22.6% | 0.56 | 0.91 | -46.7% | 34.0x | 11.6% | 99.3% |
 
 ### Chosen parameters by year
 
@@ -32,28 +32,28 @@ Parameters are re-chosen each year on the previous 3 years, then tested on the n
 
 | Test year | train | chosen | train_sharpe | test_sharpe | test_return |
 |---|---:|---:|---:|---:|---:|
-| 2013 | 2010-2012 | fast=50, slow=200 | 0.44 | -0.52 | 0.8% |
+| 2013 | 2010-2012 | fast=50, slow=200 | 0.46 | -0.52 | 0.8% |
 | 2014 | 2011-2013 | fast=50, slow=200 | -0.34 | 2.53 | 40.3% |
-| 2015 | 2012-2014 | fast=50, slow=200 | 1.28 | -0.20 | 3.2% |
-| 2016 | 2013-2015 | fast=50, slow=200 | 0.71 | -0.20 | 3.4% |
-| 2017 | 2014-2016 | fast=50, slow=200 | 0.81 | 2.69 | 30.7% |
-| 2018 | 2015-2017 | fast=50, slow=200 | 0.64 | -0.68 | -0.4% |
+| 2015 | 2012-2014 | fast=50, slow=200 | 1.28 | -0.13 | 3.9% |
+| 2016 | 2013-2015 | fast=50, slow=200 | 0.74 | -0.20 | 3.4% |
+| 2017 | 2014-2016 | fast=50, slow=200 | 0.84 | 2.69 | 30.7% |
+| 2018 | 2015-2017 | fast=50, slow=200 | 0.67 | -0.68 | -0.4% |
 | 2019 | 2016-2018 | fast=50, slow=200 | 0.53 | 0.55 | 10.1% |
 | 2020 | 2017-2019 | fast=50, slow=200 | 0.78 | -0.28 | -1.0% |
 | 2021 | 2018-2020 | fast=20, slow=100 | 0.05 | 1.63 | 31.4% |
 | 2022 | 2019-2021 | fast=20, slow=100 | 0.97 | -0.67 | -1.0% |
 | 2023 | 2020-2022 | fast=50, slow=100 | 0.80 | 1.76 | 19.6% |
 | 2024 | 2021-2023 | fast=50, slow=200 | 1.14 | 0.91 | 17.8% |
-| 2025 | 2022-2024 | fast=50, slow=200 | 0.69 | -0.44 | 2.9% |
-| 2026 | 2023-2025 | fast=20, slow=100 | 0.91 | -2.14 | -6.8% |
+| 2025 | 2022-2024 | fast=50, slow=200 | 0.69 | -0.48 | 2.6% |
+| 2026 | 2023-2025 | fast=20, slow=100 | 0.94 | -2.16 | -7.0% |
 
 #### Momentum 12-1, top 10
 
 | Test year | train | chosen | train_sharpe | test_sharpe | test_return |
 |---|---:|---:|---:|---:|---:|
 | 2013 | 2010-2012 | lookback=252, top_n=5 | 1.09 | -0.05 | 3.4% |
-| 2014 | 2011-2013 | lookback=252, top_n=15 | 0.60 | 2.91 | 60.4% |
-| 2015 | 2012-2014 | lookback=252, top_n=15 | 2.02 | 0.09 | 5.9% |
+| 2014 | 2011-2013 | lookback=252, top_n=15 | 0.59 | 2.91 | 60.4% |
+| 2015 | 2012-2014 | lookback=252, top_n=15 | 2.02 | 0.09 | 5.8% |
 | 2016 | 2013-2015 | lookback=252, top_n=5 | 1.33 | 0.24 | 8.9% |
 | 2017 | 2014-2016 | lookback=252, top_n=5 | 1.34 | 2.26 | 62.3% |
 | 2018 | 2015-2017 | lookback=252, top_n=5 | 1.32 | -0.13 | 1.0% |
@@ -70,9 +70,9 @@ Parameters are re-chosen each year on the previous 3 years, then tested on the n
 
 | Test year | train | chosen | train_sharpe | test_sharpe | test_return |
 |---|---:|---:|---:|---:|---:|
-| 2013 | 2010-2012 | lookback=21, bottom_n=5 | 0.82 | 0.69 | 21.0% |
+| 2013 | 2010-2012 | lookback=10, bottom_n=5 | 0.79 | 0.31 | 10.7% |
 | 2014 | 2011-2013 | lookback=21, bottom_n=5 | 0.82 | 2.53 | 69.6% |
-| 2015 | 2012-2014 | lookback=21, bottom_n=5 | 1.68 | -0.31 | -4.1% |
+| 2015 | 2012-2014 | lookback=21, bottom_n=5 | 1.68 | -0.33 | -4.5% |
 | 2016 | 2013-2015 | lookback=10, bottom_n=5 | 0.90 | 0.99 | 28.0% |
 | 2017 | 2014-2016 | lookback=10, bottom_n=5 | 1.13 | 2.26 | 55.4% |
 | 2018 | 2015-2017 | lookback=10, bottom_n=5 | 1.28 | -1.12 | -18.3% |
@@ -82,16 +82,16 @@ Parameters are re-chosen each year on the previous 3 years, then tested on the n
 | 2022 | 2019-2021 | lookback=10, bottom_n=5 | 1.01 | -0.61 | -12.1% |
 | 2023 | 2020-2022 | lookback=5, bottom_n=10 | 0.64 | 1.42 | 30.4% |
 | 2024 | 2021-2023 | lookback=5, bottom_n=10 | 0.98 | 0.38 | 10.9% |
-| 2025 | 2022-2024 | lookback=5, bottom_n=10 | 0.63 | 0.79 | 18.7% |
-| 2026 | 2023-2025 | lookback=5, bottom_n=10 | 0.83 | -1.63 | -20.7% |
+| 2025 | 2022-2024 | lookback=5, bottom_n=10 | 0.63 | 1.07 | 23.6% |
+| 2026 | 2023-2025 | lookback=5, bottom_n=10 | 0.93 | -1.63 | -20.7% |
 
 ## Sharpe ratio at different trading costs (per side, full period)
 
 | Strategy | 0 bps | 10 bps | 17 bps | 30 bps | 50 bps |
 |---|---:|---:|---:|---:|---:|
-| MA crossover 50/200 | 0.55 | 0.52 | 0.51 | 0.48 | 0.44 |
-| Momentum 12-1, top 10 | 0.93 | 0.90 | 0.87 | 0.83 | 0.77 |
-| Mean reversion 1-week, bottom 10 | 1.10 | 0.69 | 0.40 | -0.13 | -0.92 |
+| MA crossover 50/200 | 0.55 | 0.53 | 0.52 | 0.49 | 0.44 |
+| Momentum 12-1, top 10 | 0.93 | 0.90 | 0.88 | 0.83 | 0.77 |
+| Mean reversion 1-week, bottom 10 | 1.15 | 0.73 | 0.44 | -0.09 | -0.88 |
 
 ## Data checks
 
@@ -107,6 +107,14 @@ Parameters are re-chosen each year on the previous 3 years, then tested on the n
 | BAJAJFINSV.NS | 2008-05-26 | -92.6% |
 | NESTLEIND.NS | 2010-01-08 | -76.3% |
 | TMPV.NS | 2025-10-14 | -40.2% |
+
+Adjusted before the backtest (from `data/adjustments.csv`):
+
+| Ticker | date | reason |
+|---|---:|---:|
+| ADANIENT.NS | 2015-06-03 | Demerger (shares traded ex-demerger this day); Yahoo prices are not adjusted for it |
+| TMPV.NS | 2025-10-14 | Demerger of the commercial vehicles business (record date 14 Oct 2025); Yahoo prices are not adjusted for it |
+| NESTLEIND.NS | 2010-01-08 | One-day fall of about 76% with no matching corporate action found; treated as a data error |
 
 <details><summary>Coverage by stock</summary>
 
