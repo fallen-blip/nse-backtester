@@ -41,3 +41,15 @@ def test_big_moves_lists_each_jump_with_its_date():
     assert list(moves["ticker"]) == ["SPLIT"]
     assert moves.loc[0, "date"] == idx[2].date()
     assert round(moves.loc[0, "move"], 2) == -0.5
+
+
+def test_adjustment_removes_a_demerger_drop_without_touching_later_prices():
+    from nse_backtester.quality import apply_adjustments
+
+    idx = pd.bdate_range("2024-01-01", periods=5)
+    p = pd.DataFrame({"A": [100.0, 102.0, 61.2, 62.0, 63.0]}, index=idx)
+    adj = pd.DataFrame({"ticker": ["A"], "date": [idx[2]], "reason": ["demerger"]})
+    out = apply_adjustments(p, adj)["A"]
+    assert abs(out.pct_change().iloc[2]) < 1e-12
+    assert list(out.iloc[2:]) == [61.2, 62.0, 63.0]
+    assert abs(out.iloc[1] / out.iloc[0] - 1.02) < 1e-12

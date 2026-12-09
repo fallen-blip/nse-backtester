@@ -39,7 +39,10 @@ def cmd_run(args) -> None:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     raw, bench_px, checks = _load(args)
-    prices = quality.clean_prices(raw)
+    adjustments = pd.DataFrame(columns=["ticker", "date", "reason"])
+    if not args.synthetic and args.adjustments and Path(args.adjustments).exists():
+        adjustments = pd.read_csv(args.adjustments)
+    prices = quality.clean_prices(quality.apply_adjustments(raw, adjustments))
     start = pd.Timestamp(args.start)
     end = prices.index.max()
     engine = {"cost_bps": args.cost_bps, "slippage_bps": args.slippage_bps, "lag": args.lag}
@@ -150,6 +153,8 @@ def cmd_run(args) -> None:
         f"- Stocks missing more than 5 days after listing: {', '.join(gaps.index) or 'none'}\n"
         "- One-day moves over 35%, to check against corporate actions (splits, demergers) or real news:\n\n"
         + (report.to_markdown(moves.set_index("ticker"), "Ticker") if len(moves) else "none")
+        + "\n\nAdjusted before the backtest (from `data/adjustments.csv`):\n\n"
+        + (report.to_markdown(adjustments.set_index("ticker"), "Ticker") if len(adjustments) else "none")
         + "\n\n<details><summary>Coverage by stock</summary>\n\n"
         + report.to_markdown(checks, "Ticker")
         + "\n\n</details>",
@@ -185,6 +190,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--rf", type=float, default=0.06, help="annual risk-free rate for Sharpe and Sortino")
     run.add_argument("--train-years", type=int, default=3)
     run.add_argument("--cache", default="data/cache")
+    run.add_argument("--adjustments", default="data/adjustments.csv", help="known jumps to back-adjust")
     run.add_argument("--out", default="results")
     run.add_argument("--synthetic", action="store_true", help="use random-walk prices instead of downloading")
     run.set_defaults(func=cmd_run)

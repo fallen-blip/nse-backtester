@@ -1,0 +1,4 @@
+ticker,date,reason
+ADANIENT.NS,2015-06-03,"Demerger (shares traded ex-demerger this day); Yahoo prices are not adjusted for it"
+TMPV.NS,2025-10-14,"Demerger of the commercial vehicles business (record date 14 Oct 2025); Yahoo prices are not adjusted for it"
+NESTLEIND.NS,2010-01-08,"One-day fall of about 76% with no matching corporate action found; treated as a data error"

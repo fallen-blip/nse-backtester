@@ -42,6 +42,27 @@ def big_moves(prices: pd.DataFrame, jump_threshold: float = 0.35) -> pd.DataFram
     return out.sort_values(["ticker", "date"]).reset_index(drop=True)
 
 
+def apply_adjustments(prices: pd.DataFrame, adjustments: pd.DataFrame) -> pd.DataFrame:
+    """Remove known price jumps that are not real gains or losses (demergers, data errors).
+
+    For each (ticker, date) the prices *before* that date are scaled so the day's move becomes 0%.
+    This is the usual back-adjustment: it assumes a shareholder kept the value of any shares
+    received in a demerger, instead of booking a fake loss.
+    """
+    p = prices.copy()
+    for _, row in adjustments.iterrows():
+        t, day = row["ticker"], pd.Timestamp(row["date"])
+        if t not in p.columns or day not in p.index:
+            continue
+        s = p[t]
+        before = s.loc[: day - pd.Timedelta(days=1)].dropna()
+        if before.empty or pd.isna(s.loc[day]):
+            continue
+        factor = s.loc[day] / before.iloc[-1]
+        p.loc[p.index < day, t] = s.loc[s.index < day] * factor
+    return p
+
+
 def clean_prices(prices: pd.DataFrame, max_fill_days: int = 5) -> pd.DataFrame:
     """Drop non-positive prices and carry the last price over short gaps (at most ``max_fill_days``).
 
